@@ -250,9 +250,15 @@ export const contentSeo: Record<string, SeoEntry> = {
     // (453 impressions/25 days) and the weaker one sat at position 14.6.
     // Oct 2026: the "is/are teak … safe" variants added ~550 impressions at
     // positions 3–5 with a 0–2% CTR — the title answered "good", not "safe".
-    title: 'Is Teak Safe and Good for Cooking Utensils? vs Bamboo',
+    // Dec 2026 (18 Nov–17 Dec): 26,863 impressions at position 3.9 but 0.9%
+    // CTR. Answering "yes" in the snippet settled the question without a
+    // click, so the description now leads with the caveat people need the
+    // page for. 49 "acacia vs teak" queries (1,399 impressions, positions 1–5)
+    // also landed here with no acacia content; the body now has a Teak vs.
+    // Acacia section and FAQ, and the title names all three woods.
+    title: 'Is Teak Good for Cooking Utensils? Teak vs Acacia vs Bamboo',
     description:
-      'Yes — teak is food-safe: dense, oily and water-resistant, so it resists bacteria and outlasts most woods. How it compares to bamboo on cracking, heat and hygiene.',
+      'Teak is food-safe, but one habit cracks it fast. How teak, acacia and bamboo compare on cracking, oiling, heat and price, and which wood is worth buying.',
   },
   // 751 impressions, 1 click at position 9.4.
   'minimum-water-temperature-sanitizing-utensils': {
