@@ -1,9 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import Ringed from '../components/Ringed.astro';
 import ProductCard from '../components/ProductCard.astro';
 import products from '../data/products.json';
 import { categoryCopy, categoryOrder } from '../data/categories';
 import { clean } from '../lib';
+import leafmask from '../assets/home/leafmask.webp';
+import '../styles/catalog.css';
 
 const groups = categoryOrder.map((slug) => {
   const items = products.filter((product) => product.categories?.some((category) => category.slug === slug));
@@ -39,34 +43,30 @@ const breadcrumbSchema = {
   ],
 };
 ---
-<Base
+<SiteLayout
   title="Teak Kitchen Utensils, Tableware & Bathing Goods | FAAY"
   description={`All ${products.length} FAAY HAUS pieces: hand-carved teak spatulas, spoons, ladles and loofah bath tools, grouped by how they are used. Each links out to Amazon.`}
   schema={[itemListSchema, breadcrumbSchema]}
 >
-  <section class="page-hero page-hero-products">
-    <h1>Objects for daily rituals.</h1>
+  <section class="intro">
+    <div class="leaf" style={`--leafmask:url(${leafmask.src})`} aria-hidden="true"></div>
+    <h1>Objects for <em>daily rituals.</em></h1>
     <p>Spoons, ladles, and scrubbers shaped by hand from teak and loofah, ready for daily use. Product purchases open on Amazon.</p>
   </section>
-  <nav class="category-jump" aria-label="Product categories">
-    <span>Browse by category</span>
-    <div>
-      {groups.map((group) => <a href={`#${group.slug}`}>{group.name} <small>{group.items.length}</small></a>)}
-    </div>
+  <nav class="jump" aria-label="Product categories">
+    {groups.map((group) => <a href={`#${group.slug}`}>{group.name} <small>{group.items.length}</small></a>)}
   </nav>
-  <div class="grouped-catalog">
-    {groups.map((group, groupIndex) => (
-      <section class="product-group" id={group.slug}>
-        <div class="product-group-heading">
-          <div>
-            <p>{String(group.items.length).padStart(2, '0')} products</p>
-            <h2>{group.name}</h2>
-          </div>
+  {groups.map((group, groupIndex) => (
+    <section class:list={['band', { sand: groupIndex % 2 === 1 }]} id={group.slug} aria-labelledby={`${group.slug}-h`}>
+      <div class="group-top">
+        <Ringed slug={group.slug} eager={groupIndex === 0} />
+        <div>
+          <h2 id={`${group.slug}-h`}>{group.name}</h2>
           <p>{group.copy.tagline}</p>
+          <a class="go" href={`/product-category/${group.slug}/`}>More about {group.name.toLowerCase()} <Arrow /></a>
         </div>
-        <div class="product-grid">{group.items.map((product, i) => <ProductCard product={product} priority={groupIndex === 0 && i < 4} />)}</div>
-        <p class="group-more"><a class="text-link" href={`/product-category/${group.slug}/`}>More about {group.name.toLowerCase()} →</a></p>
-      </section>
-    ))}
-  </div>
-</Base>
+      </div>
+      <div class="product-grid">{group.items.map((product) => <ProductCard product={product} />)}</div>
+    </section>
+  ))}
+</SiteLayout>

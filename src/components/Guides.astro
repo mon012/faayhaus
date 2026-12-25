@@ -1,0 +1,10 @@
+---
+// Three articles under a product or category page.
+import StoryCard from './StoryCard.astro';
+import Arrow from './Arrow.astro';
+const { heading, posts } = Astro.props;
+---
+<section class="band sand">
+  <div class="section-top"><h2>{heading}</h2><a class="go" href="/articles/">All guides <Arrow /></a></div>
+  <div class="story-grid">{posts.map((post: any) => <StoryCard post={post} headingLevel="h3" />)}</div>
+</section>

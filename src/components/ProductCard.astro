@@ -1,5 +1,11 @@
 ---
-import {img,clean,money,productSrcset,productAlt} from '../lib';
-const {product,priority=false}=Astro.props; const image=product.images?.[0]; const src=img(image?.src);
+import { img, clean, money, productSrcset, productAlt } from '../lib';
+import { cutoutClass } from '../media';
+const { product, priority = false } = Astro.props;
+const image = product.images?.[0];
 ---
-<article class="product-card"><a href={`/product/${product.slug}/`}><div class="product-image"><img data-image-component src={src} srcset={productSrcset(image)} sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 340px" alt={productAlt(product,image)} loading={priority?'eager':'lazy'} decoding="async" fetchpriority={priority?'high':'auto'}></div><h3>{clean(product.name)}</h3><p>{money(product.price)}</p><span class="text-link">View product <b>↗</b></span></a></article>
+<article class="product-card"><a href={`/product/${product.slug}/`}>
+  <figure><img class={await cutoutClass(image?.src)} src={img(image?.src)} srcset={productSrcset(image)} sizes="(max-width:820px) 45vw, 21vw" width={image?.width || 1200} height={image?.height || 1200} alt={productAlt(product, image)} loading={priority ? 'eager' : 'lazy'} decoding="async" /></figure>
+  <h3><span>{clean(product.name)}</span></h3>
+  {money(product.price) && <p>{money(product.price)} on Amazon</p>}
+</a></article>

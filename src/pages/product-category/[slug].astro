@@ -1,12 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Arrow from '../../components/Arrow.astro';
+import Guides from '../../components/Guides.astro';
+import Ringed from '../../components/Ringed.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import StoryCard from '../../components/StoryCard.astro';
 import products from '../../data/products.json';
 import posts from '../../data/posts.json';
-import { categoryCopy } from '../../data/categories';
+import { categoryCopy, categoryOrder } from '../../data/categories';
 import { guidePoolFor } from '../../data/seo';
 import { clean } from '../../lib';
+import { rings } from '../../data/rings';
+import '../../styles/catalog.css';
 
 export function getStaticPaths() {
   const categories = new Map();
@@ -22,6 +26,8 @@ const guides = guidePoolFor(category.slug)
   .slice(0, 3)
   .map((slug) => posts.find((post) => post.slug === slug))
   .filter(Boolean);
+
+const others = categoryOrder.filter((slug) => slug !== category.slug).map((slug) => ({ slug, name: slug[0].toUpperCase() + slug.slice(1), tagline: categoryCopy[slug].tagline }));
 
 const itemListSchema = {
   '@context': 'https://schema.org',
@@ -45,17 +51,20 @@ const breadcrumbSchema = {
   ],
 };
 ---
-<Base
+<SiteLayout
   title={`${copy?.title || categoryName} | FAAY`}
   description={copy?.description || `Handmade ${categoryName.toLowerCase()} from FAAY HAUS. ${matches.length} pieces, each purchased through Amazon.`}
   schema={[itemListSchema, breadcrumbSchema]}
 >
-  <section class="page-hero">
-    <nav class="path" aria-label="Breadcrumb"><a href="/products/">Products</a></nav>
-    <h1>{categoryName}</h1>
-    <p>{copy?.tagline || 'Explore handmade products in this collection.'} Purchases continue on Amazon.</p>
+  <section class="intro intro-kind">
+    <div>
+      <nav class="path" aria-label="Breadcrumb"><a href="/products/">Products</a></nav>
+      <h1><em>{categoryName}</em></h1>
+      <p>{copy?.tagline || 'Explore handmade products in this collection.'} Purchases continue on Amazon.</p>
+    </div>
+    {rings[category.slug] && <Ringed slug={category.slug} eager />}
   </section>
-  <section class="catalog">
+  <section class="band" aria-label={`All ${categoryName.toLowerCase()}`}>
     <div class="product-grid">{matches.map((product, i) => <ProductCard product={product} priority={i < 4} />)}</div>
   </section>
   {/*
@@ -64,18 +73,13 @@ const breadcrumbSchema = {
     with nothing of their own to rank on.
   */}
   {copy && (
-    <section class="category-intro-copy">
+    <section class="band forest about-kind">
       <h2>About FAAY HAUS {categoryName.toLowerCase()}</h2>
-      {copy.intro.map((paragraph) => <p>{paragraph}</p>)}
+      <div>{copy.intro.map((paragraph) => <p>{paragraph}</p>)}</div>
     </section>
   )}
-  {guides.length > 0 && (
-    <section class="collection guides">
-      <div class="section-head">
-        <h2>Guides for this collection</h2>
-        <a class="text-link" href="/articles/">All guides</a>
-      </div>
-      <div class="story-grid">{guides.map((post) => <StoryCard post={post} headingLevel="h3" />)}</div>
-    </section>
-  )}
-</Base>
+  {guides.length > 0 && <Guides heading="Guides for this collection" posts={guides} />}
+  <nav class="band others" aria-label="Other categories">
+    {others.map((other) => <a href={`/product-category/${other.slug}/`}><b>{other.name}</b><span>{other.tagline}</span><Arrow /></a>)}
+  </nav>
+</SiteLayout>

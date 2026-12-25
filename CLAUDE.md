@@ -85,12 +85,18 @@ name only eats into the ~60 characters Google renders.
 ### Routing
 
 - `src/pages/index.astro` — homepage, on the redesigned look. It uses
-  `HomeLayout.astro` + `src/styles/home.css`, not `Base.astro` + `global.css`;
-  the two style sheets share selectors, so never load both on one page. The four
+  `SiteLayout.astro` (which loads `src/styles/site.css`) + `home.css`, not
+  `Base.astro` + `global.css`; `site.css` and `global.css` share selectors, so
+  never load both on one page. The four
   featured products are hand-picked in its `pieces` array because each needs a
   cut-out in `src/assets/home/`. Its scripts are in `src/scripts/home/`, bundled
   as a file because the CSP in `public/_headers` allows no inline scripts.
   `src/components/Head.astro` holds the `<head>` both layouts share.
+- The three catalog templates below also use `SiteLayout`, with
+  `src/styles/catalog.css`. Articles, About, the legal pages and 404 are still on
+  `Base.astro`. `cutoutClass()` in `src/media.ts` measures each product photo at
+  build time and marks the ones shot on white, which the CSS multiplies into the
+  page; an ancestor with `isolation` or its own stacking context breaks that.
 - `src/pages/products.astro` — full catalog grouped by category, in the
   fixed order defined by `categoryOrder` in `src/data/categories.ts`.
 - `src/pages/product/[slug].astro` — one page per product from
@@ -125,6 +131,8 @@ shared logic exists to clean it up before rendering with `set:html`:
   Pinterest pin URLs into embeds, adds `loading`/`decoding`/component
   attributes, and — via `localizeTagMedia()` — repoints `src`/`srcset`/`href`
   at the archived local copy so article bodies stop hotlinking the live site.
+- `tidyListing()` turns the all-capitals openers of Amazon bullets in product
+  descriptions into sentence-case labels beside the text. The wording is not changed.
 - `money()` formats WooCommerce's minor-unit price integers using the
   product's `currency_symbol`/`currency_minor_unit`.
 - `featured()` / `featuredSrcset()` / `productSrcset()` build image URLs and
@@ -141,7 +149,7 @@ Any new content page that renders raw `content.rendered`/`summaryHtml`/
 
 ### Structured data
 
-Every page type emits JSON-LD through `Base.astro`'s `schema` prop:
+Every page type emits JSON-LD through its layout's `schema` prop:
 
 - Homepage — `Organization` (legal name, postal address, contactPoint, email,
   `knowsAbout`) and `WebSite`. The Organization schema mirrors the visible NAP
@@ -200,7 +208,8 @@ mental model:
   Amazon" language).
 - Price is a reference only, always labeled as coming from Amazon, never
   positioned as an on-site transaction.
-- Implementation tokens (color, type, spacing) live in `src/styles/global.css`.
+- Implementation tokens (color, type, spacing) live in `src/styles/site.css` for
+  redesigned pages and `src/styles/global.css` for the rest.
 
 ### Analytics
 

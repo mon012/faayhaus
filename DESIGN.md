@@ -1,9 +1,11 @@
 # FAAY HAUS Design System
 
-> The homepage has moved to a new direction (forest, ivory, sand and teak; Newsreader
-> headings; growth-ring motion), defined in `src/styles/home.css`. Everything below still
-> governs all other pages. The commerce rules (no cart, Amazon price labels, product page
-> before Amazon) apply everywhere.
+> The homepage, product, category and `/products/` pages have moved to a new direction
+> (forest, ivory, sand and teak; Newsreader headings; growth-ring outlines), defined in
+> `src/styles/site.css`, `home.css` and `catalog.css`. There, product cards carry the photo,
+> name and Amazon price only; the whole card links to the product page. Everything below
+> still governs the other pages. The commerce rules (no cart, Amazon price labels, product
+> page before Amazon) apply everywhere.
 
 ## Brand position
 

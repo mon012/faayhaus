@@ -123,3 +123,18 @@ export const featuredSrcset=(post:any)=>{
   const valid=entries.filter(([url])=>existsInPublic(url)).map(([url,width])=>`${webpOr(url)} ${width}w`);
   return valid.length?valid.join(', '):undefined;
 };
+// Product descriptions are Amazon bullets: an all-capitals opener run into the sentence after it,
+// sometimes with an emoji. The words stay as written; the opener becomes a sentence-case label the
+// page can set beside the text. Blocks without such an opener pass through untouched.
+export const tidyListing=(html='')=>html
+  .replace(/\p{Extended_Pictographic}\uFE0F?\s*/gu,'')
+  .replace(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/gi,(block,tag,inner)=>{
+    const flat=inner.replace(/<\/?(?:span|strong|b)\b[^>]*>/gi,'').replace(/^[\s\\]+/,'');
+    const lead=flat.match(/^(?:(?:&amp;|&#\d+;|x(?=\s)|[^\sa-z<&])+(?:\s+|$))+/)?.[0].replace(/(\.\s+)FAAY\s+$/,'$1')||'';
+    if((lead.match(/[A-Z]{2,}/g)||[]).length<2) return block.replace(/(>\s*)\\/,'$1');
+    const label=lead.replace(/!+/g,'').replace(/[\s:.,]+$|\s*(?:&#8211;|–)\s*$/g,'').trim().toLowerCase()
+      .replace(/^((?:\d+%?\s+)?)([a-z])/,(_m:string,n:string,c:string)=>n?n+c:c.toUpperCase()).replace(/\bfaay\b/g,'FAAY').replace(/\begyptian\b/g,'Egyptian').replace(/″l\b/g,'″L');
+    const rest=flat.slice(lead.length).replace(/^\s*(?:&#8211;|–)\s*/,'').trim();
+    const wrap=tag.toLowerCase()==='li'?'li':'div';
+    return `<${wrap} class="fact"><strong>${label}</strong> <span>${rest}</span></${wrap}>`;
+  });
