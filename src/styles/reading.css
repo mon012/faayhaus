@@ -57,6 +57,18 @@
 .prose .wp-block-media-text.has-background img{mix-blend-mode:multiply}
 .prose :is(.wp-block-button__link,.gb-button){display:inline-flex;margin:.4rem 0;padding:.95rem 1.4rem;background:var(--forest)!important;color:var(--ivory)!important;font-weight:500;text-decoration:none}
 
+/* site.css styles <details> for the mobile menu, so its display, size and stacking are reset here. */
+.prose .faq{display:block;position:static;border-bottom:1px solid #203a2d2e}
+.prose .faq:first-child{border-top:1px solid #203a2d2e}
+.prose .faq summary{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;width:auto;height:auto;margin:0;padding:1.15rem 0;list-style:none;cursor:pointer;transition:color .3s}
+.prose .faq summary::-webkit-details-marker{display:none}
+.prose .faq summary h3{margin:0;font-size:clamp(1.25rem,1.6vw,1.45rem);line-height:1.25;text-wrap:pretty}
+.prose .faq summary::after{content:"";flex:none;width:.95rem;height:.95rem;background:linear-gradient(currentColor 0 0) center/100% 1.5px no-repeat,linear-gradient(currentColor 0 0) center/1.5px 100% no-repeat;transition:background-size .3s}
+.prose .faq[open] summary::after{background-size:100% 1.5px,1.5px 0}
+.prose .faq>div{padding:0 2.5rem 1.3rem 0}
+.prose .faq>div>:last-child{margin-bottom:0}
+@media(hover:hover){.prose .faq summary:hover{color:var(--teak)}}
+
 /* Our own pieces inside an article: wider than the text, objects resting on the page.
    Centered with a margin, because a transform would isolate the images from the page color. */
 .prose :is(.s-slider,.wc-block-grid){--w:min(100vw - 2*var(--gutter),62rem);width:var(--w);margin:3rem 0 3rem calc(50% - var(--w)/2);padding:1.3rem 0 1.6rem;border-block:1px solid #203a2d2e}

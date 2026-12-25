@@ -54,7 +54,12 @@ const localizeTagMedia=(tag:string)=>tag
     }).filter(Boolean);
     return kept.length?`${attr}${q}${kept.join(', ')}${q}`:'';
   });
-export const prepareEmbeddedMedia=(html='')=>html
+// Every FAQ in the export uses Rank Math's question/answer blocks. Rendering them
+// as <details> gives an accordion with no script, and the answers stay in the HTML.
+const FAQ_ITEM=/<div id="([^"]+)" class="rank-math-list-item">\s*<h3 class="rank-math-question ">([\s\S]*?)<\/h3>\s*<div class="rank-math-answer ">([\s\S]*?)<\/div>\s*<\/div>/g;
+export const faqAccordion=(html='')=>html.replace(FAQ_ITEM,(_,id,question,answer)=>
+  `<details class="faq" id="${id}"><summary><h3>${question.replace(/<\/?strong>/g,'').trim()}</h3></summary><div>${answer.trim()}</div></details>`);
+export const prepareEmbeddedMedia=(html='')=>faqAccordion(html)
   .replace(/href=(['"])https?:\/\/(?:www\.)?faayhaus\.com\/product\//gi,'href=$1/product/')
   .replace(
     /(<div class="wp-block-embed__wrapper">\s*)https?:\/\/(?:www\.)?pinterest\.com\/pin\/(\d+)\/(\s*<\/div>)/gi,

@@ -136,6 +136,8 @@ shared logic exists to clean it up before rendering with `set:html`:
   descriptions into sentence-case labels beside the text. The current descriptions are already
   written as `<div class="fact">` rows (see Voice in `DESIGN.md`), so it only matters if a raw
   Amazon listing is imported again. Re-exporting products from WordPress would overwrite that copy.
+- `faqAccordion()` (called by `prepareEmbeddedMedia()`) turns every `rank-math-list-item` question in an
+  article into a `<details class="faq">`. Each article has at least three; write new ones in that markup.
 - `money()` formats WooCommerce's minor-unit price integers using the
   product's `currency_symbol`/`currency_minor_unit`.
 - `featured()` / `featuredSrcset()` / `productSrcset()` build image URLs and

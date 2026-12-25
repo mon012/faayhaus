@@ -76,10 +76,10 @@ const pageDescription = isAbout
 // answer to be visible to the reader, so this reads the rendered body rather
 // than asserting Q&A that isn't there. Under two pairs, no schema is emitted.
 const faqPairs = isArticle
-  ? [...rawContent.matchAll(/<h[23][^>]*>([^<]*\?)\s*<\/h[23]>([\s\S]*?)(?=<h[23]|$)/gi)]
+  ? [...rawContent.matchAll(/<h[23][^>]*>((?:<strong>)?[^<]*\?)\s*(?:<\/strong>)?\s*<\/h[23]>([\s\S]*?)(?=<h[23]|$)/gi)]
       .map(([, question, body]) => ({ question: clean(question), answer: clean(body).slice(0, 500) }))
       .filter((pair) => pair.question.length > 10 && pair.answer.length > 60)
-      .slice(0, 8)
+      .slice(0, 12)
   : [];
 // Products in the order the roundup presents them, read from its own links.
 const roundupSlugs = isArticle && productRoundups.has(item.slug)
