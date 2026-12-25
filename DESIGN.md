@@ -110,7 +110,9 @@ The implementation source of truth is `src/styles/site.css`.
 
 - Motion is optional and restrained: short fades or small translations only.
 - Respect `prefers-reduced-motion`.
-- Do not use looping decoration, parallax, or motion that competes with reading.
+- Do not use looping decoration, parallax, or motion that competes with reading. The one exception
+  is the holiday layer (`src/scripts/holiday.js`): thin snow and a corner tree in December, off by
+  itself on January 1, still for reduced motion, and stopped by a click on the tree.
 
 ## Responsive behavior
 
