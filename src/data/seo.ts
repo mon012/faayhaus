@@ -264,13 +264,13 @@ export const contentSeo: Record<string, SeoEntry> = {
   'minimum-water-temperature-sanitizing-utensils': {
     title: 'Minimum Water Temperature for Sanitizing Utensils',
     description:
-      'The minimum water temperature for sanitizing utensils, what the 171°F and 110°F figures actually mean, and how to check you are really hitting them.',
+      'The minimum water temperature for sanitizing utensils is 171°F for 30 seconds. Where the 110°F and 160°F figures fit in, and what to do at home.',
   },
   // 708 impressions, 1 click at position 7.3.
   'can-use-wooden-utensils-nonstick-pans': {
     title: 'Can You Use Wooden Utensils on Nonstick Pans?',
     description:
-      'Yes — and wooden utensils are the safest choice for nonstick. Why metal ruins the coating, what wood does differently, and how to use it without damage.',
+      'Yes, wood is gentle on nonstick. Why metal ruins the coating, when a wooden edge needs sanding, and how to keep both the pan and the spoon in good shape.',
   },
   // 589 impressions, zero clicks at position 9.3.
   'why-wooden-cutting-board-splintering': {
@@ -291,7 +291,7 @@ export const contentSeo: Record<string, SeoEntry> = {
   'best-herbal-teas-for-relaxation': {
     title: 'Best Herbal Teas for Relaxation and Sleep',
     description:
-      'Chamomile, valerian, lemon balm, passionflower and lavender compared: what each one actually does, when to drink it, and how strong to brew it.',
+      'Chamomile, valerian, lavender, passionflower and tulsi compared: how each one tastes, when to drink it, and what the research does and doesn’t show.',
   },
   // 376 impressions, 3 clicks at position 7.4.
   'can-wooden-spoons-grow-mold': {
@@ -323,26 +323,26 @@ export const contentSeo: Record<string, SeoEntry> = {
   'apple-cider-vinegar-clean-fruit': {
     title: 'Apple Cider Vinegar to Clean Fruit: Ratio and Soak Time',
     description:
-      'The apple cider vinegar to water ratio for washing fruit, how long to soak, which produce it suits, and what a vinegar wash does and does not remove.',
+      'The apple cider vinegar to water ratio for washing fruit, how long to soak berries and apples, and what a vinegar wash does and doesn’t remove.',
   },
   // 253 impressions, 2 clicks at position 16.2.
   'best-back-scrubbers-for-men': {
     // Oct 2026: also ranks 15 for "best back scrubber for shower" (1,000/mo).
-    title: 'Best Back Scrubber for Men & Shower: 7 Picks Compared',
+    title: 'Best Back Scrubber for Men & Shower: 10 Compared',
     description:
-      'Seven back scrubbers compared for reach, grip and exfoliation — loofah on a stick, brushes and straps — with who each one actually suits. Buy on Amazon.',
+      'Ten back scrubbers compared for reach, grip and texture: loofah on a stick, brushes, straps and mitts, with who each one suits.',
   },
   // 229 impressions, 5 clicks at position 8.4.
   'best-bath-sponge-for-elderly': {
-    title: 'Best Bath Sponge for Elderly: Long Handle Picks',
+    title: 'Best Bath Sponge for Elderly: Soft, Easy-Grip Options',
     description:
-      'Bath sponges chosen for limited reach and grip strength: long handles, light weight and gentle texture, so washing stays independent. Buy on Amazon.',
+      'How to choose a bath sponge for an older adult: softness for thin skin, an easy grip, a long handle for reach, and how to keep it clean.',
   },
   // 227 impressions, 1 click at position 10.8.
   'benefits-using-back-scrubber': {
-    title: 'Benefits of Using a Back Scrubber: Skin, Reach, Circulation',
+    title: 'Benefits of Using a Back Scrubber, and How to Use One',
     description:
-      'What a back scrubber does for skin you cannot reach — clearing back acne, exfoliating dead skin, and improving circulation — and how often to use one.',
+      'What a back scrubber does and doesn’t do for your skin: reach, gentle exfoliation, how often to use one, when to skip it, and how to keep it clean.',
   },
   // 216 impressions, zero clicks at position 13.8.
   // 189 impressions, zero clicks at position 8.3.
@@ -365,29 +365,29 @@ export const contentSeo: Record<string, SeoEntry> = {
   },
   // 151 impressions, zero clicks at position 11.1.
   'how-to-remove-oil-grease-from-utensils': {
-    title: 'How to Remove Oil and Grease From Wooden Utensils',
+    title: 'How to Remove Oil and Grease From Utensils',
     description:
-      'Grease sinks into wood grain and turns rancid. How to draw it out with salt, baking soda, vinegar and hot water — and reseal the wood afterwards.',
+      'How to get grease off wooden and metal utensils with hot water, dish soap and baking soda, and why wood should never be boiled or left to soak.',
   },
   'best-sustainable-cookware': {
     title: 'Best Sustainable Cookware: Materials That Last',
     description:
-      'Sustainable cookware judged on lifespan rather than labels — cast iron, stainless, ceramic and wood — and what "eco-friendly" leaves out. Buy on Amazon.',
+      'Sustainable cookware judged on lifespan rather than labels: cast iron, stainless steel, ceramic and wood, and what “PFOA-free” leaves out.',
   },
   'award-best-soup-spoons': {
-    title: 'Award-Winning Teak Soup Spoons — FAAY',
+    title: 'FAAY Teak Soup Spoon in The Spruce Eats Best List',
     description:
-      'The design story behind FAAY teak soup spoons: how the bowl depth and rim thickness were shaped by hand for the way people actually eat soup.',
+      'The Spruce Eats named our teak soup spoon “Best Wood” in its list of the best soup spoons of 2024. What the review liked, and what it noted.',
   },
   'best-way-cook-acorn-squash': {
     title: 'The Best Way to Cook Acorn Squash',
     description:
-      'Roast, microwave or air fry acorn squash — timings, temperatures and how to cut it safely, plus the caramelised finish that makes it worth the oven.',
+      'Roast acorn squash at 400°F, cut side down: how to cut it safely, how long it takes by size, when to salt it, and three ways to serve it.',
   },
   'best-way-reheat-steak': {
     title: 'The Best Way to Reheat Steak Without Overcooking It',
     description:
-      'How to reheat steak and keep it pink: low-oven and reverse-sear methods, target temperatures, and the sear that brings the crust back at the end.',
+      'How to reheat steak in a low oven and finish it with a quick sear: target temperatures, the USDA advice, and sous vide and air fryer options.',
   },
   'fridge-organization-ideas': {
     title: 'Fridge Organization Ideas That Cut Food Waste',
@@ -395,9 +395,9 @@ export const contentSeo: Record<string, SeoEntry> = {
       'Where each food actually belongs in a fridge, how zoning by temperature slows spoilage, and container habits that stop leftovers being forgotten.',
   },
   'vegan-matcha-cookies': {
-    title: 'Vegan Matcha Cookies: 5 Steps to Chewy Centres',
+    title: 'Vegan Matcha Cookies: 5 Steps to Chewy Centers',
     description:
-      'Vegan matcha cookies with real green flavour: choosing the matcha grade, the flaxseed egg, chilling the dough, and pulling them out while underdone.',
+      'Vegan matcha cookies with real green tea flavor: choosing the matcha grade, the flaxseed egg, chilling the dough, and pulling them out while underdone.',
   },
   'popular-thai-food-recipes': {
     title: 'Popular Thai Food Recipes to Cook at Home',
@@ -410,9 +410,9 @@ export const contentSeo: Record<string, SeoEntry> = {
       'Authentic Thai recipes as they are actually cooked in Thailand — balance of salt, sour, sweet and heat, and the tools that make it easier.',
   },
   'grocery-shopping-mistake': {
-    title: 'The Grocery Shopping Mistakes That Waste Your Money',
+    title: '7 Grocery Shopping Mistakes, and How to Avoid Them',
     description:
-      'The habits that quietly inflate a grocery bill and fill the bin — shopping order, bulk buys, storage errors — and the simple fixes for each one.',
+      'Seven habits that add waste to a grocery trip, from pre-packaged produce to shopping without a list, and the simple fix for each one.',
   },
   'how-to-create-eco-friendly-minimalist-kitchen': {
     title: 'How to Create an Eco-Friendly Minimalist Kitchen',
@@ -448,7 +448,7 @@ export const contentSeo: Record<string, SeoEntry> = {
   contact: {
     title: 'Contact FAAY HAUS — Product and Care Questions',
     description:
-      'Questions about a FAAY HAUS product, its material or how to care for it? Email us or use the form. Order and delivery questions go to Amazon.',
+      'Questions about a FAAY HAUS product, its material or how to care for it? Use the form. Order and delivery questions go to Amazon.',
   },
 };
 

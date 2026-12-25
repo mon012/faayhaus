@@ -25,34 +25,34 @@ export const categoryCopy: Record<string, CategoryCopy> = {
   kitchenware: {
     title: 'Teak & Wooden Kitchen Utensils — Handmade',
     description:
-      'Hand-carved teak kitchen utensils: spatulas, cooking spoons, ladles, turners and spurtles. Heat resistant, nonstick safe, made in Thailand. Buy on Amazon.',
+      'Hand-carved teak kitchen utensils: spatulas, cooking spoons, ladles, turners and spurtles. Gentle on nonstick, finished with coconut oil, made in Thailand.',
     tagline: 'The tools that live by the stove.',
     intro: [
-      'These are the wooden kitchen utensils that stay out on the counter rather than living in a drawer: spatulas for cast iron, stir paddles for stockpots, ladles for soup, a spurtle for porridge that will not stick to itself. Every one is carved from a single piece of teak, so there is no glued join to split and no handle to work loose.',
-      'Teak is the reason they last. It grows dense and naturally oily, which is why it has been used on boat decks for centuries — it resists water rather than drinking it in, so the grain does not swell, crack and go furry the way cheaper woods do after a few months of washing up. That same density is what keeps it from scorching against a hot pan, and what stops it scratching a nonstick coating the way metal does.',
-      'Each piece is finished with coconut oil and nothing else: no lacquer, no stain, no plastic coating to flake into food. Colour and grain vary from tool to tool because the wood varies. Care is a two-minute job — wash by hand, dry standing up, re-oil when the surface starts to look dry — and the guides below cover it properly.',
+      'These are the wooden kitchen utensils that stay out on the counter: spatulas for cast iron, stir paddles for stockpots, ladles for soup, a spurtle for porridge. They are carved by hand in Thailand from solid teak, so there is no glued joint to come apart.',
+      'Teak is dense and naturally oily, which is why it has been used on boat decks for centuries. It takes on less water than softer woods, so it is slower to swell and crack after months of washing up. It is also gentle on nonstick and enameled pans.',
+      'The finish is coconut oil. No lacquer and no stain. Color and grain vary from tool to tool because the wood varies. Wash by hand, dry it standing up, and rub in a little oil when the surface looks dry. The guides below cover the rest.',
     ],
   },
   tableware: {
     title: 'Teak Wooden Tableware — Soup Spoons & Servers',
     description:
-      'Teak tableware: Chinese soup spoons, round wooden soup spoons, large serving spoons and butter spreaders. Warm in the hand, never metallic. See on Amazon.',
+      'Teak tableware: Chinese soup spoons, round wooden soup spoons, large serving spoons and butter spreaders. Warm in the hand, carved in Thailand.',
     tagline: 'Pieces that make sitting down to eat feel like an occasion.',
     intro: [
-      'Wooden tableware changes how food tastes, which sounds like an exaggeration until you eat soup with a metal spoon and then a teak one. Metal is cold, conducts heat straight into your lip, and leaves a faint tang against anything acidic. Teak does none of that: it comes to the temperature of your hand, holds it, and stays out of the way of the food.',
-      'The range covers the pieces people actually reach for at the table — Chinese-style soup spoons with a flat base that sits still in the bowl, round soup spoons with a deeper bowl for broth, large serving spoons for family-style plates, and butter spreaders that move through cold butter without tearing bread.',
-      'Because the same moisture-resistant teak is used here as in the kitchen range, these survive real use rather than living in a display drawer. They are hand-wash only, and they should not sit soaking — but neither should any wooden spoon, and treated normally they outlast the flatware set they sit beside.',
+      'A teak spoon feels different from a metal one. It stays comfortable to hold in a hot bowl, it is quiet against the dish, and it leaves no metallic taste.',
+      'The range covers what people reach for at the table: Chinese-style soup spoons with a flat base that sits still in the bowl, round soup spoons for broth, large serving spoons for shared plates, and butter spreaders for bread and soft cheese.',
+      'It is the same teak and the same coconut oil finish as our kitchen tools, so these are made for every day. Wash them by hand, dry them right away, and don’t leave them to soak.',
     ],
   },
   bathing: {
-    title: 'Back Scrubbers & Natural Loofah Sponges — FAAY',
+    title: 'Back Scrubbers & Natural Loofah Sponges',
     description:
-      'A long handle back scrubber that actually reaches, plus natural loofah sponges and refill pads. Real exfoliation, no plastic mesh. Check them on Amazon.',
+      'A long handle back scrubber that reaches the middle of your back, plus natural loofah sponges and refill pads. Teak and loofah, made in Thailand.',
     tagline: 'Loofah and teak for the two minutes you take for yourself.',
     intro: [
-      'The problem with most back scrubbers is reach. A short-handled brush leaves exactly the strip between the shoulder blades that you cannot get to — which is where back acne and dry, itchy patches tend to settle in the first place. The FAAY scrubber puts natural loofah on a 17-inch teak handle, so the part you cannot reach is the part it is designed for.',
-      'The loofah itself is a plant, grown and dried, not a plastic mesh puff. It exfoliates because its structure is genuinely fibrous, and it rinses clean and dries out between uses instead of holding water. When a pad eventually wears down you replace the pad, not the whole tool — the teak handle is the part built to last.',
-      'The gentler sponges in this range suit anyone who finds a stiff brush too harsh, and the long handle also makes washing possible without help for people with limited shoulder movement. The guides below go into how often to exfoliate and what actually helps back acne.',
+      'Most back scrubbers miss the same place: the strip between the shoulder blades. Ours puts natural loofah on a 17-inch teak handle, so you can reach it without twisting.',
+      'Loofah is a plant. It is the dried fiber of a gourd, firm when dry and softer once it has soaked in warm water. Rinse it and hang it up, and it dries between showers. When a pad wears out you replace the pad and keep the handle.',
+      'If you find a stiff brush too harsh, start with the gentle sponges. Two or three times a week is enough for most skin. The guides below cover how to choose one and how to keep it clean.',
     ],
   },
 };
