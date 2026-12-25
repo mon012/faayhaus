@@ -84,9 +84,13 @@ name only eats into the ~60 characters Google renders.
 
 ### Routing
 
-- `src/pages/index.astro` — homepage; hand-curates specific product/story
-  slugs (see `productSlugs`/`storySlugs` arrays) rather than deriving them
-  from data, so new "featured" items must be added there explicitly.
+- `src/pages/index.astro` — homepage, on the redesigned look. It uses
+  `HomeLayout.astro` + `src/styles/home.css`, not `Base.astro` + `global.css`;
+  the two style sheets share selectors, so never load both on one page. The four
+  featured products are hand-picked in its `pieces` array because each needs a
+  cut-out in `src/assets/home/`. Its scripts are in `src/scripts/home/`, bundled
+  as a file because the CSP in `public/_headers` allows no inline scripts.
+  `src/components/Head.astro` holds the `<head>` both layouts share.
 - `src/pages/products.astro` — full catalog grouped by category, in the
   fixed order defined by `categoryOrder` in `src/data/categories.ts`.
 - `src/pages/product/[slug].astro` — one page per product from
@@ -141,7 +145,8 @@ Every page type emits JSON-LD through `Base.astro`'s `schema` prop:
 
 - Homepage — `Organization` (legal name, postal address, contactPoint, email,
   `knowsAbout`) and `WebSite`. The Organization schema mirrors the visible NAP
-  block in the footer; keep the two in sync.
+  block in the footer; keep the two in sync. The homepage
+  shows no support email on purpose: contact goes through the form at `/contact/`.
 - Product pages — `Product` with `sku`/`mpn` set to the Amazon ASIN (resolved
   from the `amzn.to` short link and stored as `asin` in `products.json`), plus
   `BreadcrumbList`. The `Offer` carries a `priceValidUntil` 30 days out because

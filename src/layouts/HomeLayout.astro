@@ -1,0 +1,30 @@
+---
+// The redesigned shell: forest/ivory palette, split menu, footer without the support address.
+// Only the homepage uses it. Keep global.css out of here; the two style sheets share selectors.
+import '../styles/home.css';
+import Head from '../components/Head.astro';
+const fonts = 'family=Archivo:wght@400;500;600&family=Barlow+Condensed:wght@600&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300';
+---
+<!doctype html>
+<html lang="en">
+<head><Head {...Astro.props} fonts={fonts} themeColor="#f3eee2" /></head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header>
+  <nav aria-label="Primary"><a href="/products/">Products</a><a href="/articles/">Ideas &amp; Guides</a></nav>
+  <a class="brand" href="/">FAAY HAUS<sup>®</sup></a>
+  <nav class="end" aria-label="Company"><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <details><summary aria-label="Menu"><i></i><i></i></summary><nav aria-label="Mobile"><a href="/products/">Products</a><a href="/articles/">Ideas &amp; Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></details>
+</header>
+<main id="content"><slot /></main>
+<footer class="foot" id="footer">
+  <div>
+    <a class="brand" href="/">FAAY HAUS<sup>®</sup></a>
+    <address><strong>Fresh for Life Co., Ltd.</strong><span>248/52 Mu17 Sala Thammasop, Thawi Wattana, Bangkok 10170, Thailand</span></address>
+  </div>
+  <nav aria-label="Explore"><a href="/products/">Products</a><a href="/articles/">Ideas &amp; Guides</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+  <nav aria-label="Policies"><a href="/shipping/">Shipping</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/return/">Returns</a></nav>
+  <small>© {new Date().getFullYear()} FAAY HAUS. All Rights Reserved. Products are sold and fulfilled by Amazon; as an Amazon Associate we earn from qualifying purchases.</small>
+</footer>
+</body>
+</html>

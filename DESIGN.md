@@ -1,5 +1,10 @@
 # FAAY HAUS Design System
 
+> The homepage has moved to a new direction (forest, ivory, sand and teak; Newsreader
+> headings; growth-ring motion), defined in `src/styles/home.css`. Everything below still
+> governs all other pages. The commerce rules (no cart, Amazon price labels, product page
+> before Amazon) apply everywhere.
+
 ## Brand position
 
 FAAY HAUS is a story-led brand catalog for handmade teak objects. It is not an
