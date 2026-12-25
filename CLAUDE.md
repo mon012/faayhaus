@@ -85,16 +85,16 @@ name only eats into the ~60 characters Google renders.
 ### Routing
 
 - `src/pages/index.astro` — homepage, on the redesigned look. It uses
-  `SiteLayout.astro` (which loads `src/styles/site.css`) + `home.css`, not
-  `Base.astro` + `global.css`; `site.css` and `global.css` share selectors, so
-  never load both on one page. The four
+  `SiteLayout.astro`, like every page (it loads `src/styles/site.css`), plus
+  `home.css`. The four
   featured products are hand-picked in its `pieces` array because each needs a
   cut-out in `src/assets/home/`. Its scripts are in `src/scripts/home/`, bundled
   as a file because the CSP in `public/_headers` allows no inline scripts.
-  `src/components/Head.astro` holds the `<head>` both layouts share.
-- The three catalog templates below also use `SiteLayout`, with
-  `src/styles/catalog.css`. Articles, About, the legal pages and 404 are still on
-  `Base.astro`. `cutoutClass()` in `src/media.ts` measures each product photo at
+  `src/components/Head.astro` holds the `<head>`.
+- Every other page loads `src/styles/inner.css`, then `catalog.css` (the three
+  catalog templates) or `reading.css` (articles, About, Contact, policies, 404).
+  In `site.css` the bare `header` selector is the site header, so do not use that
+  element inside a page. `cutoutClass()` in `src/media.ts` measures each product photo at
   build time and marks the ones shot on white, which the CSS multiplies into the
   page; an ancestor with `isolation` or its own stacking context breaks that.
 - `src/pages/products.astro` — full catalog grouped by category, in the
@@ -106,8 +106,9 @@ name only eats into the ~60 characters Google renders.
 - `src/pages/articles.astro` — stories/articles index (from `posts.json`).
 - `src/pages/[slug].astro` — catch-all for both posts and pages (About,
   Shipping, Terms, etc.), merged into one static path list. It has
-  special-cased logic for the `about` slug that reconstructs the About page
-  from hand-written sections instead of rendering raw WP HTML, and it
+  special-cased logic for the `about` slug, which renders the hand-written
+  `src/components/About.astro` instead of raw WP HTML, and for Contact, whose form
+  is mounted beside the text, and it
   excludes legacy WordPress slugs (`articles`, `store`, `cart`, `checkout`,
   `my-account`, `h`) that are handled elsewhere or are dead WooCommerce
   routes. Legacy store/cart/checkout/account URLs 301-redirect to
@@ -153,8 +154,9 @@ Every page type emits JSON-LD through its layout's `schema` prop:
 
 - Homepage — `Organization` (legal name, postal address, contactPoint, email,
   `knowsAbout`) and `WebSite`. The Organization schema mirrors the visible NAP
-  block in the footer; keep the two in sync. The homepage
-  shows no support email on purpose: contact goes through the form at `/contact/`.
+  block in the footer; keep the two in sync. The site
+  shows no support email on purpose, except inside the shipping, privacy and terms
+  text: contact goes through the form at `/contact/`.
 - Product pages — `Product` with `sku`/`mpn` set to the Amazon ASIN (resolved
   from the `amzn.to` short link and stored as `asin` in `products.json`), plus
   `BreadcrumbList`. The `Offer` carries a `priceValidUntil` 30 days out because
@@ -183,10 +185,8 @@ pages slower. Where the wins were real — full-resolution photography and the
 editorial PNGs, one of which went 1.39 MB → 121 KB — 1,165 files convert and the
 served payload drops from 42.7 MB to 25.3 MB.
 
-For the two full-bleed CSS backgrounds, format was never the issue; dimensions
-were. `heroVariants()` emits 960/1440/1920px WebP into `public/media/hero/`, and
-`global.css` picks between them with media queries, so a phone no longer
-downloads a 2560px hero.
+`heroVariants()` still emits 960/1440/1920px WebP into `public/media/hero/` for two
+CSS backgrounds of the previous design. No page requests them now.
 
 The superseded originals are deliberately kept on disk as the `webpOr()`
 fallback. They are never requested by the built site.
@@ -208,12 +208,11 @@ mental model:
   Amazon" language).
 - Price is a reference only, always labeled as coming from Amazon, never
   positioned as an on-site transaction.
-- Implementation tokens (color, type, spacing) live in `src/styles/site.css` for
-  redesigned pages and `src/styles/global.css` for the rest.
+- Implementation tokens (color, type, spacing) live in `src/styles/site.css`.
 
 ### Analytics
 
-`Base.astro` renders the Cloudflare Web Analytics beacon only when
+`Head.astro` renders the Cloudflare Web Analytics beacon only when
 `PUBLIC_CF_BEACON_TOKEN` is set (see `.env.example`), so an unconfigured build
 ships a clean `<head>` rather than a broken beacon. If Web Analytics is instead
 enabled from the Cloudflare Pages dashboard, Pages injects the same beacon

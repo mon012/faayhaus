@@ -138,3 +138,8 @@ export const tidyListing=(html='')=>html
     const wrap=tag.toLowerCase()==='li'?'li':'div';
     return `<${wrap} class="fact"><strong>${label}</strong> <span>${rest}</span></${wrap}>`;
   });
+// Policy pages mark their sections with an all-capitals bold paragraph. Make those real headings.
+export const policyHeadings=(html='')=>html.replace(/<p\b[^>]*>\s*<strong>([^<a-z]+)<\/strong>\s*<\/p>/g,(_m,label:string)=>{
+  const text=label.trim().toLowerCase();
+  return `<h2>${text[0].toUpperCase()+text.slice(1)}</h2>`.replace(/\bamazon\b/gi,'Amazon');
+});

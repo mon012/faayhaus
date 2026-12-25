@@ -1,11 +1,12 @@
 # FAAY HAUS Design System
 
-> The homepage, product, category and `/products/` pages have moved to a new direction
-> (forest, ivory, sand and teak; Newsreader headings; growth-ring outlines), defined in
-> `src/styles/site.css`, `home.css` and `catalog.css`. There, product cards carry the photo,
-> name and Amazon price only; the whole card links to the product page. Everything below
-> still governs the other pages. The commerce rules (no cart, Amazon price labels, product
-> page before Amazon) apply everywhere.
+> 2026 redesign: the whole site now uses forest, ivory, sand and teak,
+> Newsreader headings with Archivo text, and growth-ring outlines, defined in
+> `src/styles/site.css`, `home.css`, `inner.css`, `catalog.css` and `reading.css`. Where the
+> visual sections below (Visual world colors, Core tokens, Typography, Header, Product cards)
+> disagree with those files, the files win. Product cards carry the photo, name and Amazon
+> price only; the whole card links to the product page. The commerce rules (no cart, Amazon
+> price labels, product page before Amazon) are unchanged.
 
 ## Brand position
 
@@ -30,7 +31,7 @@ and price-led merchandising.
 
 ## Core tokens
 
-The implementation source of truth is `src/styles/global.css`.
+The implementation source of truth is `src/styles/site.css`.
 
 - Canvas: warm off-white
 - Primary ink: near-black blue

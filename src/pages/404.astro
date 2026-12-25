@@ -1,4 +1,15 @@
 ---
-import Base from '../layouts/Base.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import leafmask from '../assets/home/leafmask.webp';
+import '../styles/inner.css';
+import '../styles/reading.css';
 ---
-<Base title="Page not found — FAAY HAUS®"><section class="page-hero"><h1>This page has moved on.</h1><p>Explore our products and stories, or return to the homepage.</p><a class="button" href="/">Return home</a></section></Base>
+<SiteLayout title="Page not found — FAAY HAUS®">
+  <section class="intro lost">
+    <div class="leaf" style={`--leafmask:url(${leafmask.src})`} aria-hidden="true"></div>
+    <h1>This page <em>has moved on.</em></h1>
+    <p>Explore our products and stories, or return to the homepage.</p>
+    <div><a class="go" href="/">Return home <Arrow /></a><a class="go" href="/products/">Products <Arrow /></a><a class="go" href="/articles/">Ideas &amp; Guides <Arrow /></a></div>
+  </section>
+</SiteLayout>

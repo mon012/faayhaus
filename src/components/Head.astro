@@ -1,5 +1,5 @@
 ---
-// Everything inside <head>, shared by Base (all inner pages) and HomeLayout.
+// Everything inside <head>, used by SiteLayout.
 import { jsonLd } from '../lib';
 const {
   title='FAAY HAUS®',
@@ -27,7 +27,7 @@ const absoluteImage=new URL(image,Astro.site);
 const cfBeacon=import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 ---
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title}</title><meta name="description" content={description}><link rel="canonical" href={Astro.url}>{/*
-  Fonts are linked rather than @import-ed from inside global.css. An @import
+  Fonts are linked rather than @import-ed from inside site.css. An @import
   chains HTML -> CSS -> Google's CSS -> the font files, so the browser cannot
   start fetching the stylesheet until our own CSS has parsed. Preconnecting and
   linking here lets both requests start in the same round trip.

@@ -1,0 +1,75 @@
+---
+// The About page. Hand-written; it replaces the imported WordPress body.
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import Ringed from './Ringed.astro';
+import { img } from '../lib';
+import makers from '../assets/home/makers.webp';
+const worlds = [
+  { slug: 'kitchenware', name: 'Cooking', text: 'Kitchen tools shaped around real tasks: stirring, turning, serving, caring for cookware.' },
+  { slug: 'tableware', name: 'Dining', text: 'Bowls and spoons with grain and weight you can feel, made for the table you actually use.' },
+  { slug: 'bathing', name: 'Daily care', text: 'Bathing tools designed around reach, grip, texture, drying, and replaceable parts where applicable.' },
+];
+const carving = [['-300x200', 300], ['-600x400', 600], ['-768x512', 768], ['-1024x683', 1024], ['', 1200]].map(([suffix, width]) => `${img(`/media/uploads/2019/06/IMGL9372${suffix}.jpg`)} ${width}w`).join(', ');
+---
+<section class="about-top">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="wave-edge" clipPathUnits="objectBoundingBox"><path d="M1 0H.08C.03 .2 .06 .36 .11 .52C.16 .68 .15 .84 .08 1H1Z"/></clipPath></svg>
+  <div>
+    <h1>From a maker’s hands <em>to your kitchen drawer.</em></h1>
+    <p>Every spoon starts with someone in Thailand who knows the wood, and ends with someone in your kitchen who trusts it.</p>
+  </div>
+  <img src={img('/media/uploads/2023/03/faayhaus-forest.jpg')} alt="FAAY HAUS community makers walking through a teak forest" width="1800" height="1200" decoding="async" fetchpriority="high" />
+</section>
+
+<section class="band sand pair">
+  <h2>Craft should survive a Tuesday, <em>not just a photo.</em></h2>
+  <div><p>We think an object can work well, use a material chosen with care, and carry a human hand you can see, all at once. That's just how we build things.</p></div>
+</section>
+
+<section class="band worlds" aria-labelledby="worlds-h">
+  <h2 id="worlds-h">Made for the routines that shape a day.</h2>
+  <ul>{worlds.map((world) => <li><a href={`/product-category/${world.slug}/`}><Ringed slug={world.slug} /><h3>{world.name}</h3><p>{world.text}</p></a></li>)}</ul>
+</section>
+
+<section class="band sand together">
+  <div class="shots">
+    <img src={img('/media/uploads/2019/06/IMGL9372.jpg')} srcset={carving} sizes="(max-width:820px) 100vw, 50vw" alt="A maker shaping a FAAY HAUS wooden utensil" width="1200" height="800" loading="lazy" decoding="async" />
+    <img src={img('/media/uploads/2019/06/IMGL9202.jpg')} alt="FAAY HAUS community artisans at work" width="1200" height="800" loading="lazy" decoding="async" />
+    <img src={img('/media/uploads/2019/06/IMGL9706.jpg')} alt="Hands working on a FAAY HAUS product" width="1200" height="800" loading="lazy" decoding="async" />
+  </div>
+  <div>
+    <h2>Two kinds of expertise, <em>one object.</em></h2>
+    <p>The people carving in Thailand bring years of hands-on knowledge and a feel for the wood. We bring back what people tell us after they've used the thing for a year.</p>
+    <p>Ideas move back and forth on the shape of a handle, the finish, the small details. Neither side gets the final word alone. What comes out the other end is usually better than what either side started with.</p>
+  </div>
+</section>
+
+<section class="band pair">
+  <h2>One handle taught us how this works.</h2>
+  <div>
+    <p>One of our first real collaborations came down to the handle of a single kitchen utensil. The makers knew how the wood wanted to be held. We brought feedback on comfort and how people actually cook today.</p>
+    <p>That exchange reflects how we want products to develop: through attention to the object, the material, and the person using it.</p>
+  </div>
+</section>
+
+<section class="grain">
+  <img src={img('/media/uploads/2023/03/faayhaus-wood-scaled.jpg')} alt="Tall trees in a forest, light coming through between the trunks" width="2560" height="1707" loading="lazy" decoding="async" />
+  <div>
+    <h2>Materials deserve an honest explanation.</h2>
+    <p>Our kitchen and table pieces are carved from solid teak; our bath pieces pair natural loofah with long-lasting teak handles. Grain, color, even scent shift from piece to piece, the same way no two trees ever look quite alike.</p>
+    <p>Environmental responsibility shows up in specific choices and documented facts, not a general label. As our evidence and process improve, so does how clearly we explain them.</p>
+  </div>
+</section>
+
+<section class="band pair">
+  <h2>The object keeps evolving.</h2>
+  <div><p>We collect what people tell us after they've actually used the thing, and bring it back into how the next version gets shaped. A sale tells us it worked once. Feedback tells us if it's still working a year in.</p></div>
+</section>
+
+<section class="makers">
+  <div class="makers-copy">
+    <h2>Useful objects, <em>shaped by community hands.</em></h2>
+    <div><p>Made to be used, understood, cared for, and used again.</p><a class="go" href="/products/">Explore the collection <Arrow /></a></div>
+  </div>
+  <figure><Image src={makers} widths={[640, 960, 1440, 1920]} sizes="100vw" format="webp" quality={76} alt="Eight FAAY HAUS makers in orange shirts, standing side by side among the trees" /></figure>
+</section>

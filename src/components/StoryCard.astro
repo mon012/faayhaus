@@ -1,7 +1,7 @@
 ---
 import { featured, featuredAlt, featuredSrcset, clean } from '../lib';
-const { post, headingLevel = 'h3', excerpt = true } = Astro.props;
+const { post, headingLevel = 'h3', excerpt = true, lead = false } = Astro.props;
 const Heading = headingLevel;
 const image = featured(post);
 ---
-<article><a href={`/${post.slug}/`}>{image && <img data-image-component src={image} srcset={featuredSrcset(post)} sizes="(max-width:600px) 100vw, (max-width:900px) 50vw, 33vw" alt={featuredAlt(post)} loading="lazy" decoding="async" />}<Heading>{clean(post.title.rendered)}</Heading>{excerpt && <p>{clean(post.excerpt.rendered)}</p>}<span class="text-link">Read story →</span></a></article>
+<article class:list={{ lead }}><a href={`/${post.slug}/`}>{image && <img data-image-component src={image} srcset={featuredSrcset(post)} sizes={lead ? '(max-width:820px) 100vw, 56vw' : '(max-width:820px) 100vw, 30vw'} alt={featuredAlt(post)} loading={lead ? 'eager' : 'lazy'} decoding="async" />}<div><Heading>{clean(post.title.rendered)}</Heading>{excerpt && <p>{clean(post.excerpt.rendered)}</p>}<span class="text-link">Read story →</span></div></a></article>
