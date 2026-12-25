@@ -95,7 +95,7 @@ export const productSeo: Record<string, SeoEntry> = {
   'small-serving-ladle': {
     title: 'Small Wooden Serving Ladle — Teak Gravy Ladle',
     description:
-      'A small teak serving ladle sized for sauces, dressings and gravy boats. Eco-friendly, hand carved, and it will not taint delicate flavours. See on Amazon.',
+      'A small teak serving ladle sized for sauces, dressings and gravy boats. Hand carved in Thailand, and it will not taint delicate flavors. See on Amazon.',
   },
   // "spurtle" 12,100 / "wooden spurtle" 1,300 — the highest-volume single term
   // in the kitchenware range.
@@ -205,7 +205,7 @@ export const productSeo: Record<string, SeoEntry> = {
   'teak-butter-spreaders': {
     title: 'Wooden Butter Knife — Teak Butter Spreaders',
     description:
-      'Teak butter spreaders that glide through cold butter without tearing the bread, and never taste of metal. Eco-friendly condiment knives. See on Amazon.',
+      'Teak butter spreaders that glide through cold butter without tearing the bread, and never taste of metal. Set of four, for jam and soft cheese too. See on Amazon.',
   },
   'mini-seasoning-condiment-teak-spoons': {
     title: 'Mini Wooden Spoons — Teak Condiment Spoons',

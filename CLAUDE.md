@@ -57,7 +57,7 @@ directly (or regenerate them from source) rather than adding a fetch layer.
 ### SEO data layer
 
 Titles and meta descriptions do **not** come from the WordPress export. Product
-`summaryHtml` is an Amazon spec dump ("Material Teak Color Brown Size 13″") and
+`summaryHtml` was an Amazon spec dump ("Material Teak Color Brown Size 13″") and
 WordPress excerpts are auto-truncated, so both made terrible search snippets.
 
 - `src/data/seo.ts` — `productSeo` and `contentSeo`, keyed by slug, each with an
@@ -133,7 +133,9 @@ shared logic exists to clean it up before rendering with `set:html`:
   attributes, and — via `localizeTagMedia()` — repoints `src`/`srcset`/`href`
   at the archived local copy so article bodies stop hotlinking the live site.
 - `tidyListing()` turns the all-capitals openers of Amazon bullets in product
-  descriptions into sentence-case labels beside the text. The wording is not changed.
+  descriptions into sentence-case labels beside the text. The current descriptions are already
+  written as `<div class="fact">` rows (see Voice in `DESIGN.md`), so it only matters if a raw
+  Amazon listing is imported again. Re-exporting products from WordPress would overwrite that copy.
 - `money()` formats WooCommerce's minor-unit price integers using the
   product's `currency_symbol`/`currency_minor_unit`.
 - `featured()` / `featuredSrcset()` / `productSrcset()` build image URLs and

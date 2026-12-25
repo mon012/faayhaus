@@ -1,4 +1,4 @@
-// Rewrites the Privacy, Terms and Shipping page bodies in src/data/pages.json.
+// Rewrites the Privacy, Terms, Shipping and Return page bodies in src/data/pages.json.
 //
 // The imported WordPress copy was Shopify/WooCommerce boilerplate describing a
 // store that took payments. It told visitors that faayhaus.com collects
@@ -91,16 +91,31 @@ const terms = [
 const shipping = [
   p('<strong>FAAY HAUS products are shipped by Amazon, not by us.</strong> There is no checkout on this Site — every product page links to that product’s Amazon listing, and Amazon handles delivery from there.'),
   h('DELIVERY TIMES AND COSTS'),
-  p('Shipping speed, tracking and delivery cost are set by Amazon and shown on the product listing before you pay. Our products are in the Fulfilment by Amazon (FBA) programme, so where a listing is eligible, Amazon’s own delivery options — including Prime shipping — apply.'),
+  p('Shipping speed, tracking and delivery cost are set by Amazon and shown on the product listing before you pay. Our products are in the Fulfillment by Amazon (FBA) program, so where a listing is eligible, Amazon’s own delivery options — including Prime shipping — apply.'),
   p('For current rates and delivery estimates, see <a href="https://www.amazon.com/gp/help/customer/display.html?nodeId=GZXW7RVDR6ZZUX55" target="_blank" rel="noopener">Amazon’s shipping rates and policies</a>.'),
   h('WHERE WE SHIP'),
   p('Availability depends on the Amazon marketplace you are buying from. If a product is listed and in stock in your marketplace, Amazon will ship it to the destinations that marketplace serves.'),
   h('WHERE IS MY ORDER?'),
   p('Order status, tracking, late or missing deliveries and address changes are all handled by Amazon through your Amazon account — they hold the live information about your parcel, and we do not.'),
-  p('If your item arrives chipped, broken or otherwise not in the condition we promise, do get in touch with us as well: email <a href="mailto:support@faayhaus.com">support@faayhaus.com</a> with your order ID and a photograph. See our <a href="/return/">returns page</a> for how that works.'),
+  p('If your item arrives chipped or broken, start a return or replacement from Your Orders on Amazon. Our <a href="/return/">returns page</a> has the steps.'),
 ].join('\n\n');
 
-const bodies = { privacy, terms, shipping };
+// Returns follow Amazon's policy and nothing else: no separate promise from us, here or on
+// product pages. Amazon changes its windows, so link to its page rather than restating dates.
+const AMAZON_RETURNS = 'https://www.amazon.com/gp/help/customer/display.html?nodeId=GKM69DUUYKQWKWX7';
+const returns = [
+  p('<strong>Our products are sold and shipped by Amazon, so returns follow Amazon’s policy.</strong> Amazon accepts the return and pays the refund.'),
+  h('HOW LONG YOU HAVE'),
+  p(`Most items sold on Amazon.com can be returned within 30 days of delivery. Orders placed in November and December usually have longer. Your order page shows the exact date for your item, and <a href="${AMAZON_RETURNS}" target="_blank" rel="noopener">Amazon’s return policy</a> has the full conditions. Other Amazon stores set their own.`),
+  h('HOW TO RETURN SOMETHING'),
+  '<ol class="wp-block-list"><li>Open Your Orders on Amazon and find the item.</li><li>Choose Return or Replace Items.</li><li>Pick a reason and follow the steps Amazon gives you.</li></ol>',
+  h('IF IT ARRIVES DAMAGED'),
+  p('Follow the same steps and choose the reason that fits. If the item never arrived, or you can’t start a return, <a href="https://www.amazon.com/contact-us" target="_blank" rel="noopener">contact Amazon customer service</a>. They can see your order. We can’t.'),
+  h('TELL US, TOO'),
+  p('We can’t issue a refund or change an Amazon order, but we do want to know when a piece lets you down. Send a note through our <a href="/contact/">contact form</a>.'),
+].join('\n\n');
+
+const bodies = { privacy, terms, shipping, return: returns };
 let updated = 0;
 
 for (const page of pages) {

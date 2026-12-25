@@ -18,6 +18,19 @@ The visual tone is premium but grounded—documentary, warm, useful, and human.
 Avoid luxury styling, ornamental excess, shopping-bag language, cart patterns,
 and price-led merchandising.
 
+## Voice
+
+Someone who knows the wood and uses the piece every day, telling a friend in the kitchen.
+Specific, plain, warm, respectful of the makers, more interested in long use than in the sale.
+
+- Say what the piece does first, then the material. Use numbers instead of praise.
+- One idea per sentence. American English. Sentence case, no all-capitals, no exclamation marks.
+- State limits plainly: color and grain vary.
+- Claim only what can be shown. No "sustainable" or "eco-friendly" until the certificate is named;
+  say teak or loofah, made in Thailand. No health claims.
+- Do not use: heartcrafted, 100% anything, moist resistant, premium quality, valuable customers.
+- Guarantees and returns live on `/return/` only, and follow Amazon's policy.
+
 ## Visual world
 
 - Deep workwear blue anchors the brand and gives the interface confidence.
