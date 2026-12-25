@@ -19,7 +19,7 @@ export const stripDuplicateTitle=(html='')=>
 // reaches the browser. A missing candidate in a srcset is never silently
 // replaced by the plain src, so an unchecked entry would render as a broken image.
 const publicDir=join(process.cwd(),'public');
-const existsInPublic=(localPath:string)=>{
+export const existsInPublic=(localPath:string)=>{
   try{return existsSync(join(publicDir,localPath));}catch{return false;}
 };
 // scripts/optimize-media.mjs writes a .webp sibling next to every exported

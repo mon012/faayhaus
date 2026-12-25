@@ -6,7 +6,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import products from '../../data/products.json';
 import posts from '../../data/posts.json';
 import { productSeo, guidePoolFor } from '../../data/seo';
-import { img, clean, money, prepareEmbeddedMedia, productSrcset, productAlt, tidyListing } from '../../lib';
+import { img, existsInPublic, clean, money, prepareEmbeddedMedia, productSrcset, productAlt, tidyListing } from '../../lib';
 import { cutoutClass } from '../../media';
 import '../../styles/inner.css';
 import '../../styles/catalog.css';
@@ -62,7 +62,8 @@ const productSchema = {
   '@type': 'Product',
   name: clean(product.name),
   description: clean(product.summaryHtml),
-  image: images.map((image) => new URL(img(image.src), Astro.site).toString()),
+  // The export lists photos that were never kept on disk, so leave those out.
+  image: images.map((image) => img(image.src)).filter(existsInPublic).map((src) => new URL(src, Astro.site).toString()),
   brand: { '@type': 'Brand', name: 'FAAY HAUS' },
   // The ASIN is the only stable identifier this catalog has; it is resolved
   // from each amzn.to link and stored on the product in the export.
