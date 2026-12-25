@@ -169,7 +169,7 @@ export const productSeo: Record<string, SeoEntry> = {
   'dishwashing-scrub-for-cleans-kitchen-pans': {
     title: 'Wooden Pan Scraper — Teak Pot & Dish Scraper',
     description:
-      'A teak pan scraper cut from one piece of wood, with firm edges that lift burnt-on food without scratching. No plastic, no bending. View it on Amazon.',
+      'Two teak pan scrapers, each cut from one piece of wood, with firm edges that lift burnt-on food without scratching. No plastic. View them on Amazon.',
   },
   // "chinese soup spoon" 2,400 — the strongest term in the tableware range.
   // Oct 2026: position 14–20. Put the exact query first.
@@ -185,9 +185,9 @@ export const productSeo: Record<string, SeoEntry> = {
       'Round teak soup spoons with a deep bowl and a warm rim, for people who find metal spoons cold and clattering. Moisture resistant. View them on Amazon.',
   },
   'long-handle-teak-soup-spoon': {
-    title: 'Long Handle Teak Soup Spoon, 10.5"',
+    title: 'Long Handle Teak Soup Spoons, 10.5", Set of 2',
     description:
-      'A 10.5" long handle teak soup spoon that reaches the bottom of tall mugs, jars and noodle bowls without dunking your knuckles. See it on Amazon.',
+      'Two 10.5" long handle teak soup spoons that reach the bottom of tall mugs, jars and noodle bowls without dunking your knuckles. See them on Amazon.',
   },
   // "teak spoons" 140 — eating rather than cooking intent.
   'teak-spoons-for-eating': {
