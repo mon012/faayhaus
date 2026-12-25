@@ -239,5 +239,3 @@ links, which requires regenerating the `amzn.to` short links in
   requests. Before deleting anything else there, re-run the check against
   `dist/` rather than against the source JSON — the export references many
   sizes that never render.
-- One article image (`2021/01/matteo-cancellieri-…-1024x683.jpg`) is gone from
-  the live site, so that single reference intentionally stays remote.

@@ -142,16 +142,21 @@ const breadcrumbSchema = {
     <h2>{seo?.title ? `About the ${clean(product.name)}` : 'Made for the way it is used.'}</h2>
     <div class="listing" set:html={descriptionHtml} />
   </section>
-  {guides.length > 0 && <Guides heading="Before you buy, worth knowing" posts={guides} />}
   {related.length > 0 && (
     <section class="band">
       <div class="section-top"><h2>From the same collection</h2><a class="go" href="/products/">All products <Arrow /></a></div>
       <div class="product-grid row">{related.map((item) => <ProductCard product={item} />)}</div>
     </section>
   )}
-  {/* On phones the buy button sits below the photo and specs; this bar keeps it in reach. */}
+  {guides.length > 0 && <Guides heading="Before you buy, worth knowing" posts={guides} />}
+  {/* On phones the buy button sits below the photo and specs; this bar keeps it in reach.
+      sticky-cta.js hides it while the main button is on screen. */}
   <a class="sticky-cta" href={product.amazonUrl} target="_blank" rel="sponsored nofollow noopener">
     <span>{money(product.price)} <small>on Amazon</small></span>
     <b>View on Amazon <Arrow /></b>
   </a>
 </SiteLayout>
+
+<script>
+  import '../../scripts/sticky-cta.js';
+</script>

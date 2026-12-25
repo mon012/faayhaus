@@ -10,6 +10,9 @@ export default defineConfig({
   // 'always' makes the slashed form the only one the build answers to, and
   // public/_redirects 301s the rest.
   trailingSlash: 'always',
+  // The CSP in public/_headers blocks inline scripts, and Astro inlines small ones by default.
+  // Keep every script in a file; undefined leaves other assets on the usual size limit.
+  vite: { build: { assetsInlineLimit: (file) => (/\.m?js$/.test(file) ? false : undefined) } },
   integrations: [
     sitemap({
       // Legal boilerplate does not need to compete for crawl budget with the
