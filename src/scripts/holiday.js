@@ -18,13 +18,14 @@ body:has(#scene) .holiday-tree{left:1.1rem;width:74px}
 @media(prefers-reduced-motion:reduce){.holiday-tree{transition:none}}
 @media print{.snow,.holiday-tree{display:none}}`;
 
-const TREE = `<svg viewBox="0 0 100 132" aria-hidden="true">
+const TREE = `<svg viewBox="0 0 100 134" aria-hidden="true">
 <path d="M44 112h12v15H44z" fill="#9a633b"/>
 <path d="M50 66 88 108Q69 118 50 114 31 118 12 108Z" fill="#2c5540"/><path d="M12 108q19 10 38 6 19 4 38-6l-6-6.6q-8 7-16 3.600-8 5-16 1.500-8 3.500-16-1.500-8 3.400-16-3.600Z" fill="#fbf8f0"/>
 <path d="M50 42 79 80Q64 88 50 85 36 88 21 80Z" fill="#376a50"/><path d="M21 80q15 8 29 5 14 3 29-5l-5-6.500q-6 6-12 3-6 4-12 1-6 3-12-1-6 3-12-3Z" fill="#fbf8f0"/>
 <path d="M50 22 69 53Q59 59 50 57 41 59 31 53Z" fill="#437c5f"/>
 <g fill="#b23a2e"><circle cx="38" cy="96" r="3.400"/><circle cx="63" cy="93" r="3.400"/><circle cx="50" cy="69" r="3"/></g><g fill="#d9a860"><circle cx="51" cy="101" r="3"/><circle cx="41" cy="51" r="2.600"/><circle cx="59" cy="47" r="2.600"/></g>
-<path d="M36 29Q38 9 55 6 70 5 74 20 66 14 61 17 63 23 64 29Z" fill="#b23a2e"/><rect x="32" y="26" width="36" height="9" rx="4.500" fill="#fbf8f0"/><circle cx="74" cy="22" r="5" fill="#fbf8f0"/></svg>`;
+<path d="M36 29Q38 9 55 6 70 5 74 20 66 14 61 17 63 23 64 29Z" fill="#b23a2e"/><rect x="32" y="26" width="36" height="9" rx="4.500" fill="#fbf8f0"/><circle cx="74" cy="22" r="5" fill="#fbf8f0"/>
+<path d="M4 110h20v20h-20z" fill="#b23a2e"/><path d="M2.5 109h23v5h-23z" fill="#c54a3c"/><path d="M12 109h4v21h-4z" fill="#fbf8f0"/><path d="M14 109q-9 1-8-5 5-3 8 5 3-8 8-5 1 6-8 5Z" fill="#fbf8f0"/><path d="M76 107h20v23h-20z" fill="#d9a860"/><path d="M74.5 106h23v5h-23z" fill="#e5ba78"/><path d="M84 106h4v24h-4z" fill="#b23a2e"/><path d="M86 106q-9 1-8-5 5-3 8 5 3-8 8-5 1 6-8 5Z" fill="#b23a2e"/><path d="M27 117h19v15h-19z" fill="#e9dfc8"/><path d="M25.5 116h22v5h-22z" fill="#fbf8f0"/><path d="M34.5 116h4v16h-4z" fill="#376a50"/><path d="M36.5 116q-9 1-8-5 5-3 8 5 3-8 8-5 1 6-8 5Z" fill="#376a50"/><path d="M56 115h17v17h-17z" fill="#8fa583"/><path d="M54.5 114h20v5h-20z" fill="#a6b69b"/><path d="M62.5 114h4v18h-4z" fill="#fbf8f0"/><path d="M64.5 114q-9 1-8-5 5-3 8 5 3-8 8-5 1 6-8 5Z" fill="#fbf8f0"/></svg>`;
 
 function snowfall() {
   const canvas = document.createElement('canvas');
